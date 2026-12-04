@@ -250,6 +250,7 @@ O Claude tem estas ferramentas: `list_datasets`, `list_tables`, `get_table_schem
 |---|---|
 | A página de login diz **"Chave inválida, expirada ou revogada"** | Confira se colou a chave inteira, começando com `mcpbq_`, sem espaços. Se continuar, peça ao administrador para verificar a sua chave. |
 | A página de login diz **"Este link de conexão expirou ou já foi usado"** | Você levou mais de 10 minutos para colar a chave, ou recarregou a página. Volte ao Claude e clique em **Conectar** de novo. |
+| A página aceita a chave, mas o Claude diz **"não conseguiu concluir a conexão"** | É um problema no servidor, não na sua chave. Avise o administrador, informando o dia e o horário da tentativa. |
 | O **Conectar** dá erro antes de abrir a página de login | Confira a URL do conector (deve terminar em `/mcp`). Se estiver certa, avise o administrador: o servidor pode estar fora do ar. |
 | Não aparece a opção **Adicionar conector personalizado** | No plano grátis, só cabe um conector personalizado; remova o outro, se houver. Nos planos Team e Enterprise, só o Owner da organização adiciona. |
 | O conector está conectado, mas o Claude não usa o BigQuery | Ative o conector na conversa (botão **+** → **Conectores**) e peça explicitamente: "use o BigQuery para...". |
@@ -278,6 +279,7 @@ O Claude tem estas ferramentas: `list_datasets`, `list_tables`, `get_table_schem
 | Sintoma | Causa provável e solução |
 |---|---|
 | `401 Unauthorized` / "Failed to connect" | Chave errada, expirada ou revogada. Se o erro continuar depois de conferir a chave, peça uma nova ao administrador. |
+| Recebi uma chave nova com uma URL diferente da que eu usava | Cada chave só funciona na URL informada com ela. Remova a configuração antiga e configure de novo com a URL e a chave novas (Cenário 1 ou 2). |
 | `ScopeError: Dataset 'x' não está liberado` | A sua chave não inclui esse dataset. Peça a inclusão ao administrador. |
 | `Forbidden` / `Access Denied` vindo do BigQuery | Falta permissão IAM para a Service Account no projeto ou no dataset (passo 4). |
 | `NotFound` | Nome da tabela ou dataset errado, ou região diferente. Use `list_tables` para conferir. |
